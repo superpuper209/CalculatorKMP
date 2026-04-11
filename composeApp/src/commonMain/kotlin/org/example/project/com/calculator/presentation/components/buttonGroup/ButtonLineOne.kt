@@ -35,97 +35,36 @@ fun ButtonLineOne(viewModel: CalculatorViewModel){
     val onClearClick: () -> Unit = remember { { viewModel.onButtonPressed("C") } }
     val onBackspaceClick: () -> Unit = remember { { viewModel.onButtonPressed("⌫") } }
     val onOperatorClick: (String) -> Unit = remember { { op -> viewModel.onButtonPressed(op) } }
+
+
     Row(
         modifier = Modifier.fillMaxWidth()
             .padding(start = 16.dp, end = 16.dp)
             .height(70.dp),
+
         horizontalArrangement = Arrangement.SpaceBetween
     ) {
+        CalculatorButton(
+            modifier = Modifier.weight(0.33f),
+            backgroundColor = Pink,
+            onClick = {onClearClick()},
+            text = "С",
+        )
 
-        Card(
-            modifier = Modifier
-                .weight(0.3f)
-                .fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
-            colors = CardDefaults.cardColors(
-                contentColor = Pink,
-                containerColor = Pink
-            )
-        ) {
-            TextButton(
-                onClick = {
-                    onClearClick()
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Pink,
-                ),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                Text(
-                    text = "C",
-                    color = Color.Black,
-                    fontSize = 20.sp
-                )
-            }
-        }
+        CalculatorButton(
+            modifier = Modifier.weight(0.33f),
+            backgroundColor = Pink,
+            onClick = {onBackspaceClick()},
+            text = "⌫",
+        )
 
-        Spacer(modifier = Modifier.width(8.dp))
-
-        Card(
-            modifier = Modifier
-                .weight(0.3f)
-                .fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
-            colors = CardDefaults.cardColors(
-                contentColor = Pink,
-                containerColor = Pink
-            )
-        ) {
-            TextButton(
-                onClick = {
-                    onBackspaceClick()
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Pink,
-                ),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                Text(
-                    text = "⌫",
-                    color = Color.Black,
-                    fontSize = 20.sp
-                )
-            }
-        }
-
-        Spacer(modifier = Modifier.width(8.dp))
-
-        Card(
-            modifier = Modifier
-                .weight(0.3f)
-                .fillMaxWidth(),
-            shape = RoundedCornerShape(12.dp),
-            colors = CardDefaults.cardColors(
-                contentColor = Pink,
-                containerColor = Pink
-            )
-        ) {
-            TextButton(
-                onClick = {
-                    onOperatorClick("/")
-                },
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Pink,
-                ),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                Text(
-                    text = "/",
-                    color = Color.Black,
-                    fontSize = 20.sp
-                )
-            }
-        }
+        CalculatorButton(
+            modifier = Modifier.weight(0.33f),
+            backgroundColor = Pink,
+            onClick = {onOperatorClick("/")},
+            text = "/",
+        )
     }
-    Spacer(modifier = Modifier.height(8.dp))
+
+    Spacer(modifier = Modifier.height(2.dp))
 }

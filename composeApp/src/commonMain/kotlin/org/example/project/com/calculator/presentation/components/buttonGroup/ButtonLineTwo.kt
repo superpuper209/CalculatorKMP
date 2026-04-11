@@ -31,137 +31,46 @@ fun ButtonLineTwo(viewModel: CalculatorViewModel) {
     val onDigitClick: (String) -> Unit = remember { { digit -> viewModel.onButtonPressed(digit) } }
     val onOperatorClick: (String) -> Unit = remember { { op -> viewModel.onButtonPressed(op) } }
 
+    val Pink = Color(0xFF9457F3)
 
-        val Pink = Color(0xFF9457F3)
+    Row(
+        modifier = Modifier.fillMaxWidth()
+            .padding(start = 16.dp, end = 16.dp)
+            .height(70.dp),
 
-        Row(
-            modifier = Modifier.fillMaxWidth()
-                .padding(start = 16.dp, end = 16.dp)
-                .height(70.dp),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        CalculatorButton(
+            modifier = Modifier.weight(0.25f),
+            backgroundColor = Color.White,
+            onClick = {onDigitClick("7")},
+            text = "7",
+        )
 
-            Card(
-                modifier = Modifier
-                    .weight(0.3f)
-                    .fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    contentColor = Color.White,
-                    containerColor = Color.White
-                )
-            ) {
-                TextButton(
+        CalculatorButton(
+            modifier = Modifier.weight(0.25f),
+            backgroundColor = Color.White,
+            onClick = {onDigitClick("8")},
+            text = "8",
+        )
 
-                    onClick = {
-                        onDigitClick("7")
+        CalculatorButton(
+            modifier = Modifier.weight(0.25f),
+            backgroundColor = Color.White,
+            onClick = {onDigitClick("9")},
+            text = "9",
+        )
 
-                    },
-
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                    ),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    Text(
-                        text = "7",
-                        color = Color.Black,
-                        fontSize = 20.sp
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Card(
-                modifier = Modifier
-                    .weight(0.3f)
-                    .fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    contentColor = Color.White,
-                    containerColor = Color.White
-                )
-            ) {
-                TextButton(
-                    onClick = {
-                        onDigitClick("8")
-
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                    ),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    Text(
-                        text = "8",
-                        color = Color.Black,
-                        fontSize = 20.sp
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Card(
-                modifier = Modifier
-                    .weight(0.3f)
-                    .fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    contentColor = Color.White,
-                    containerColor = Color.White
-                )
-            ) {
-                TextButton(
-                    onClick = {
-                        onDigitClick("9")
-
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Color.White,
-                    ),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    Text(
-                        text = "9",
-                        color = Color.Black,
-                        fontSize = 20.sp
-                    )
-                }
-            }
-
-            Spacer(modifier = Modifier.width(8.dp))
-
-            Card(
-                modifier = Modifier
-                    .weight(0.3f)
-                    .fillMaxWidth(),
-                shape = RoundedCornerShape(12.dp),
-                colors = CardDefaults.cardColors(
-                    contentColor = Color.White,
-                    containerColor = Pink
-                )
-            ) {
-                TextButton(
-                    onClick = {
-                        onOperatorClick("*")
+        CalculatorButton(
+            modifier = Modifier.weight(0.25f),
+            backgroundColor = Pink,
+            onClick = {onOperatorClick("*")},
+            text = "*",
+        )
+    }
 
 
-                    },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = Pink,
-                    ),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    Text(
-                        text = "*",
-                        color = Color.Black,
-                        fontSize = 20.sp
-                    )
-                }
-            }
-        }
-        Spacer(modifier = Modifier.height(8.dp))
+
+    Spacer(modifier = Modifier.height(2.dp))
 
 }
