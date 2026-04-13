@@ -21,6 +21,6 @@ class CalculateExpressionUseCase
 
         val expression = Expression(left, right, operation)
 
-        return expression.calculate().getOrNull()?.toString() ?: "0"
+        return expression.calculate().getOrNull()?.toString() ?: ""
     }
 }

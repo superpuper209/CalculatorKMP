@@ -18,6 +18,9 @@ class EvaluateResultUseCase {
             ?: CalculatorOperation.Add
 
         val expression = Expression(left, right, operation)
-        return expression.calculate().getOrNull()?.toString() ?: "Error"
+
+        return expression.calculate().getOrNull()?.toString() ?: "⚠ Ошибка: Деление на 0"
+
+
     }
 }

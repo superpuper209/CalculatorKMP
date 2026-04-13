@@ -56,6 +56,7 @@ fun ButtonLineOne(viewModel: CalculatorViewModel){
             backgroundColor = Pink,
             onClick = {onBackspaceClick()},
             text = "⌫",
+
         )
 
         CalculatorButton(

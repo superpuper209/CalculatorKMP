@@ -38,7 +38,15 @@ import kotlin.text.ifEmpty
                 digit = digit
             )
         )
-        _uiState.update { it.copy(currentInput = result, isError = false) }
+
+
+        _uiState.update {
+            it.copy(
+                currentInput = result,
+                isError = false,
+
+            )
+        }
     }
 
     private fun handleDecimalPoint() {
@@ -46,12 +54,31 @@ import kotlin.text.ifEmpty
         if (!current.contains(".") && !current.isEmpty()) {
             _uiState.update { it.copy(currentInput = "$current.") }
         }
+
+        /*if (!current.contains(".")) {
+             val newInput = if (current.isEmpty()) "0." else "$current."
+             // ...
+         }*/
+
     }
 
     private fun handleOperator(operator: String) {
         val currentState = _uiState.value
 
+
         if (currentState.currentInput.isEmpty()) return
+
+        if (currentState.currentOperator == null) {
+            _uiState.update {
+                it.copy(
+                    previousInput = currentState.currentInput,
+                    currentInput = "",
+                    currentOperator = operator,
+                    result = null
+                )
+            }
+            return
+        }
 
         if (currentState.previousInput.isEmpty()) {
             _uiState.update {
@@ -61,32 +88,31 @@ import kotlin.text.ifEmpty
                     currentOperator = operator
                 )
             }
-        } else {
+        } /*else {
             val result = calculateExpressionUseCase(
                 CalculateExpressionUseCase.Params(
                     leftOperand = currentState.previousInput,
                     rightOperand = currentState.currentInput,
-                    operator = currentState.currentOperator ?: "+"
+                    operator = currentState.currentOperator ?: ""
                 )
             )
 
-            _uiState.update {
-                it.copy(
-                    previousInput = result,
-                    currentInput = "",
-                    currentOperator = operator,
-                    result = null
-                )
-            }
-        }
+        }*/
+
     }
 
     private fun handleEquals() {
-        val currentState = _uiState.value
 
-        if (currentState.currentInput.isEmpty() ||
+        val currentState = _uiState.value
+        
+        if (
+            currentState.currentInput.isEmpty() ||
             currentState.previousInput.isEmpty() ||
-            currentState.currentOperator == null) return
+            currentState.currentOperator == null
+
+        ) return
+
+
 
         val result = evaluateResultUseCase(
             EvaluateResultUseCase.Params(
@@ -99,15 +125,16 @@ import kotlin.text.ifEmpty
         _uiState.update {
             it.copy(
                 result = result,
-                currentInput = "",
-                previousInput = "",
-                currentOperator = null
+                currentInput = result,
+                previousInput = result,
+                currentOperator = null,
             )
         }
     }
 
     private fun handleClear() {
-        _uiState.value = clearDisplayUseCase()
+        _uiState.update {clearDisplayUseCase()}
+
     }
 
     private fun handleBackspace() {

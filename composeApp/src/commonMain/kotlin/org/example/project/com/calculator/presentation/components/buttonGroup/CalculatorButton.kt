@@ -37,30 +37,30 @@ fun CalculatorButton(
 
 ) {
 
-            Card(
-                modifier = modifier
-                    .fillMaxHeight()
-                    .padding(2.dp),
-                shape = shape,
-                colors = CardDefaults.cardColors(
-                    contentColor = backgroundColor,
-                    containerColor = backgroundColor
-                )
-            ) {
-                TextButton(
-                    onClick = onClick,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = backgroundColor,
-                    ),
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    Text(
-                        text = text,
-                        color = textColor,
-                        fontSize = fontSize,
-                        fontWeight = FontWeight.Medium
-                    )
-                }
-        }
+   Card(
+       modifier = modifier
+           .fillMaxHeight()
+           .padding(2.dp),
+       shape = shape,
+       colors = CardDefaults.cardColors(
+           contentColor = backgroundColor,
+           containerColor = backgroundColor
+       )
+   ) {
+       TextButton(
+           onClick = onClick,
+           colors = ButtonDefaults.buttonColors(
+               containerColor = backgroundColor,
+           ),
+           modifier = Modifier.fillMaxSize()
+       ) {
+           Text(
+               text = text,
+               color = textColor,
+               fontSize = fontSize,
+               fontWeight = FontWeight.Medium
+           )
+       }
+   }
 
 }
